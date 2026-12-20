@@ -1,0 +1,39 @@
+.greeting { font: 700 64px "Inter Tight"; letter-spacing: -2px; }
+.role { font: 500 16px "Inter"; }
+
+/* The rainbow repeats every 1720px (twice the banner's width), so sliding that far loops without a seam. */
+@keyframes slide {
+    to { transform: translateX(-1720px); }
+}
+.rainbow { animation: slide 14s linear infinite; }
+
+@keyframes wave {
+    to { transform: translateX(-860px); }
+}
+.wave-back { animation: wave 9s linear infinite; }
+.wave-front { animation: wave 14s linear infinite reverse; }
+
+@keyframes bubble {
+    from { transform: translateY(0); opacity: 0; }
+    20% { opacity: .5; }
+    to { transform: translateY(-220px); opacity: 0; }
+}
+.bubble { animation: bubble 7s ease-in infinite; }
+
+/* Three lines take turns in a 9 second cycle: each one slides in, stays for a third of it, and slides out. */
+@keyframes rotate-line {
+    0% { opacity: 0; transform: translateY(14px); }
+    4%, 30% { opacity: 1; transform: none; }
+    34%, 100% { opacity: 0; transform: translateY(-14px); }
+}
+.rotating-line {
+    font: 600 26px "Inter";
+    opacity: 0;
+    animation: rotate-line 9s ease-in-out infinite;
+}
+
+/* Without motion, only the first line shows. */
+@media (prefers-reduced-motion: reduce) {
+    .rotating-line { opacity: 1; }
+    .rotating-line ~ .rotating-line { display: none; }
+}

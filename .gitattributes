@@ -1,0 +1,3 @@
+# Built by npm run build from src/: GitHub collapses them in diffs and leaves them out of the language stats.
+assets/*.svg linguist-generated=true
+README.md linguist-generated=true

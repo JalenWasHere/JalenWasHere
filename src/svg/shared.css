@@ -1,0 +1,16 @@
+/* Used by several cards: something that rises into place, something that fades in. */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+.rise { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+.fade-in { animation: fade-in .6s both; }
+
+/* Visitors who turned motion off get the finished picture. */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+}

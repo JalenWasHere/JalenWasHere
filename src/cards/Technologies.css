@@ -1,0 +1,6 @@
+.tile-label { font: 600 14px "Inter"; }
+
+@keyframes float {
+    50% { transform: translateY(-3px); }
+}
+.float { animation: float 7s ease-in-out infinite; }
