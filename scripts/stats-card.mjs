@@ -60,12 +60,13 @@ async function fetchStats() {
 
 const THEMES = {
     dark: { card: ["#171d26", "#10141a"], ink: "#f0f6fc", muted: "#9198a1", line: "#2a313c", edge: 0.8,
-        heat: ["#232b36", "#1dd1a1", "#48dbfb", "#feca57", "#ff6b6b"] },
+        heat: ["#232b36", "#176a55", "#1c9a7d", "#25c9a0", "#52f2ca"] },
     light: { card: ["#ffffff", "#fbfcfd"], ink: "#1f2328", muted: "#59636e", line: "#e1e6ec", edge: 0.9,
-        heat: ["#eef1f4", "#7ee8c8", "#7fd8f5", "#ffd36e", "#ff7b7b"] },
+        heat: ["#eef1f4", "#9fe7cf", "#5fd5b4", "#25b58f", "#0f8a6b"] },
 };
 // The banner's orange and blue, for the glow on the card's top edge.
 const EDGE = ["#ff9f43", "#48dbfb"];
+// The heatmap shows how busy a day was in one colour, light to strong: several colours read as categories.
 const STAT_COLOURS = [["#3a7bfd", "#48c6fb"], ["#11b886", "#38d9c5"], ["#f5500a", "#ffae1f"]];
 const ICONS = {
     commit: `<circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/>`,
