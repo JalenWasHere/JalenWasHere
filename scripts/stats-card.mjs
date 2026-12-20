@@ -60,13 +60,13 @@ async function fetchStats() {
 
 const THEMES = {
     dark: { card: ["#171d26", "#10141a"], ink: "#f0f6fc", muted: "#9198a1", line: "#2a313c", edge: 0.8,
-        heat: ["#232b36", "#176a55", "#1c9a7d", "#25c9a0", "#52f2ca"] },
+        heat: ["#1b222b", "#033a16", "#196c2e", "#2ea043", "#56d364"] },
     light: { card: ["#ffffff", "#fbfcfd"], ink: "#1f2328", muted: "#59636e", line: "#e1e6ec", edge: 0.9,
-        heat: ["#eef1f4", "#9fe7cf", "#5fd5b4", "#25b58f", "#0f8a6b"] },
+        heat: ["#eef1f4", "#aceebb", "#4ac26b", "#2da44e", "#116329"] },
 };
 // The banner's orange and blue, for the glow on the card's top edge.
 const EDGE = ["#ff9f43", "#48dbfb"];
-// The heatmap shows how busy a day was in one colour, light to strong: several colours read as categories.
+// The heatmap uses GitHub's own green scale: the more contributions, the brighter.
 const STAT_COLOURS = [["#3a7bfd", "#48c6fb"], ["#11b886", "#38d9c5"], ["#f5500a", "#ffae1f"]];
 const ICONS = {
     commit: `<circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/>`,
@@ -107,9 +107,12 @@ function statCard(x, y, w, h, [c1, c2], i, value, label, iconId) {
 
 function heatmap(weeks, x, y, width, gap, colours) {
     const cell = (width - gap * (weeks.length - 1)) / weeks.length;
-    const max = Math.max(1, ...weeks.flat().map((d) => d.count));
+    // Like GitHub: the active days split into four equal groups (quartiles), quietest to busiest.
+    const active = weeks.flat().map((d) => d.count).filter(Boolean).sort((a, b) => a - b);
+    const quartile = (q) => active[Math.floor((active.length - 1) * q)] ?? 0;
+    const limits = [quartile(0.25), quartile(0.5), quartile(0.75)];
     return weeks.map((week, wi) => week.map((d) => {
-        const level = d.count === 0 ? 0 : Math.min(4, Math.ceil((d.count / max) * 4));
+        const level = d.count === 0 ? 0 : 1 + limits.filter((limit) => d.count > limit).length;
         return `<rect class="c" style="animation-delay:${(wi * 18) + 200}ms" x="${(x + wi * (cell + gap)).toFixed(1)}" y="${(y + d.weekday * (cell + gap)).toFixed(1)}" `
             + `width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="${cell / 2}" fill="${colours[level]}"/>`;
     }).join("")).join("");
