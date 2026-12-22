@@ -3,6 +3,7 @@ import { profile } from "../profile.ts";
 import { Card, cardStyle } from "../svg/Card.tsx";
 import { BrandIcon } from "../svg/icons.tsx";
 import { css, Svg } from "../svg/Svg.tsx";
+import { TextShape } from "../svg/TextShape.tsx";
 import { WIDTH, type Theme } from "../theme.ts";
 
 const COLUMNS = 6;
@@ -63,7 +64,7 @@ function Tile({ logo, index, theme }: { logo: SimpleIcon; index: number; theme: 
             {dark && <path d={`M${x + 22} ${y + 1.5}H${x + TILE - 22}`} stroke="#fff" strokeOpacity=".18" strokeWidth="1.5" strokeLinecap="round" />}
 
             <BrandIcon path={logo.path} x={centre - 20} y={y + 26} size={40} colour={logoColour} scale={adjust.scale} outline={adjust.outline} />
-            <text x={centre} y={y + TILE - 20} textAnchor="middle" className="tile-label" fill={theme.ink}>{technologyName(logo)}</text>
+            <TextShape text={technologyName(logo)} x={centre} y={y + TILE - 20} size={14} colour={theme.ink} />
         </g>
     );
 }
@@ -74,7 +75,7 @@ export function Technologies({ theme }: { theme: Theme }) {
     const height = TOP + rows * TILE + (rows - 1) * GAP + 36;
     
     return (
-        <Svg height={height} title={`Technologies: ${profile.technologies.map(technologyName).join(", ")}`} fonts={["Inter Tight 700", "Inter 600"]} style={cardStyle + css("./Technologies.css", import.meta.url)}>
+        <Svg height={height} title={`Technologies: ${profile.technologies.map(technologyName).join(", ")}`} fonts={["Inter Tight 700"]} style={cardStyle + css("./Technologies.css", import.meta.url)}>
             <Card theme={theme} height={height} title="My technologies">
                 <defs>
                     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
