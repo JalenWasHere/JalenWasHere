@@ -10,7 +10,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <img alt="421 contributions and 162 pull requests on GitHub this year" src="./assets/activity-light.svg" width="100%">
+  <img alt="422 contributions and 167 pull requests on GitHub this year" src="./assets/activity-light.svg" width="100%">
 </picture>
 
 <p>
